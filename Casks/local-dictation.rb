@@ -1,6 +1,6 @@
 cask "local-dictation" do
   version "1.0.0"
-  sha256 "df1d2f37de0feb743817863b4676ad561498f1b478bc7c4d4122cd6b000520ee"
+  sha256 "d627ef3ca6dce19c626e353b7cd28cee8ac0e13007d03d38a0ed46364c786bc1"
 
   url "https://github.com/HideInSky/LocalDictation/releases/download/v#{version}/LocalDictation-#{version}.zip"
   name "本地听写"
