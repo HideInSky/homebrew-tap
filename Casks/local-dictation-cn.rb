@@ -1,0 +1,38 @@
+cask "local-dictation-cn" do
+  version "1.0.0"
+  sha256 "df1d2f37de0feb743817863b4676ad561498f1b478bc7c4d4122cd6b000520ee"
+
+  url "https://gitee.com/hideinsky/LocalDictation/releases/download/v#{version}/LocalDictation-#{version}.zip"
+  name "本地听写"
+  name "LocalDictation"
+  desc "Offline Chinese dictation: press a hotkey, speak, text appears at the cursor"
+  homepage "https://gitee.com/hideinsky/LocalDictation"
+
+  depends_on macos: :sonoma
+  depends_on formula: "llama.cpp" # 本机纠错模型用
+
+  conflicts_with cask: "local-dictation"
+
+  app "本地听写.app"
+
+  postflight_steps do
+    # 这个 App 没有付费的苹果开发者签名，去掉“从网上下载”的隔离标记，打开时才不会被拦
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/本地听写.app"],
+                          writable_paths: ["{{appdir}}/本地听写.app"], must_succeed: false
+  end
+
+  uninstall quit: "com.localdictation.app"
+
+  zap trash: [
+    "~/Library/Application Support/LocalDictation",
+    "~/Library/Logs/LocalDictation.log",
+    "~/Library/Preferences/com.localdictation.app.plist",
+  ]
+
+  caveats <<~EOS
+    打开它：open -a 本地听写（或在“启动台”里点“本地听写”）
+    第一次打开会弹出“终端”，选要下载的模型；直接回车 = 推荐组合（约 1.2 GB，不用注册任何账号）。
+    用法：按 ⌃⌥Space 开始说话，说完按 Enter，文字就进到光标所在的输入框。
+    记得在 系统设置 → 隐私与安全性 → 辅助功能 里打开“本地听写”。
+  EOS
+end
