@@ -1,6 +1,6 @@
 cask "local-dictation-cn" do
   version "1.0.0"
-  sha256 "2cf978fac03b717e38f93edc2d828b4dcda9f13bc9276ea410dc7bdebc8b7a9a"
+  sha256 "d871fcd59211e2bf892c1ca838d8adc7c851fcc93ef0c388b947aa3e2de996ad"
 
   url "https://gitee.com/hideinsky/LocalDictation/releases/download/v#{version}/LocalDictation-#{version}.zip"
   name "本地听写"
@@ -9,7 +9,6 @@ cask "local-dictation-cn" do
   homepage "https://gitee.com/hideinsky/LocalDictation"
 
   depends_on macos: :sonoma
-  depends_on formula: "llama.cpp" # 本机纠错模型用
 
   conflicts_with cask: "local-dictation"
 
