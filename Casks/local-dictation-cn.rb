@@ -1,6 +1,6 @@
 cask "local-dictation-cn" do
   version "1.0.0"
-  sha256 "d627ef3ca6dce19c626e353b7cd28cee8ac0e13007d03d38a0ed46364c786bc1"
+  sha256 "2cf978fac03b717e38f93edc2d828b4dcda9f13bc9276ea410dc7bdebc8b7a9a"
 
   url "https://gitee.com/hideinsky/LocalDictation/releases/download/v#{version}/LocalDictation-#{version}.zip"
   name "本地听写"
@@ -31,7 +31,7 @@ cask "local-dictation-cn" do
 
   caveats <<~EOS
     打开它：open -a 本地听写（或在“启动台”里点“本地听写”）
-    第一次打开会弹出“终端”，选要下载的模型；直接回车 = 推荐组合（约 1.2 GB，不用注册任何账号）。
+    第一次打开会弹出下载窗口，点“下载推荐组合”就行（约 1.6 GB，不用注册任何账号）。
     用法：按 ⌃⌥Space 开始说话，说完按 Enter，文字就进到光标所在的输入框。
     记得在 系统设置 → 隐私与安全性 → 辅助功能 里打开“本地听写”。
   EOS
